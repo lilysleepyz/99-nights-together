@@ -109,7 +109,7 @@ h1{font-size:clamp(40px,8vw,76px);line-height:.99;letter-spacing:-2px;text-shado
 <section id="reveal" hidden>
 <div class="reveal-inner">
   <h2>From day one to day ninety-nine.</h2>
-  <p class="subtitle">Jodu, Tabby, Lily &amp; Bully</p>
+  <p class="subtitle">Joel, Xan, Lily &amp; Bully</p>
   <div class="artworks">
     <article class="photo"><div class="art-placeholder" id="placeholder1">Day 1 artwork coming soon</div><img alt="Day 1 artwork by Lily" id="art1" hidden><div class="photo-footer"><strong>Day 1</strong><a id="download1" download="day-1.png" href="#" hidden>Save artwork</a></div></article>
     <article class="photo"><div class="art-placeholder" id="placeholder99">Day 99 artwork coming soon</div><img alt="Day 99 artwork by Lily" id="art99" hidden><div class="photo-footer"><strong>Day 99</strong><a id="download99" download="day-99.png" href="#" hidden>Save artwork</a></div></article>
@@ -117,30 +117,66 @@ h1{font-size:clamp(40px,8vw,76px);line-height:.99;letter-spacing:-2px;text-shado
   <div class="letter-area">
     <h3>A letter just for you.</h3>
     <button class="envelope" id="openLetter" aria-label="Open your letter" aria-expanded="false"><span class="seal">✦</span><span class="env-name" id="envelopeName">To you</span></button>
-    <article class="letter" id="letter" hidden><h3 id="letterGreeting">Dear friend,</h3><p id="letterText"></p><p class="sign">With love,<br>Lily</p></article>
+    <article class="letter" id="letter" hidden><h3 id="letterGreeting">Dear friend,</h3><p id="letterText"></p><p class="sign" id="letterSignature">With love,<br>Lily</p></article>
   </div>
   <button class="replay" id="replay">Return to the campfire</button>
 </div>
 </section>
 </main>
 <script>
-/* EDIT YOUR LETTERS HERE before publishing.
-   Personal links: index.html?to=jodu / ?to=tabby / ?to=bully
-   Keep the letter inside the backticks. Public sites are not private. */
+/* The letters are encrypted. Each personal URL carries its own secret key
+   in the fragment (after #), which is not sent to the web server.
+   Never publish the secret links in the repository. */
 const RECIPIENTS = {
-  jodu: { name: "Jodu", accent: "#98743d", letter: `[Write your letter to Jodu here.]` },
-  tabby: { name: "Tabby", accent: "#bd859c", letter: `[Write your letter to Tabby here.]` },
-  bully: { name: "Bully", accent: "#6d9cae", letter: `[Write your letter to Bully here.]` }
+  "joel": {
+    "name": "Joel",
+    "accent": "#98743d",
+    "nonce": "l51ni6r_0CZgR3vz",
+    "ciphertext": "BoJdb0FgNe5C7Lhjnv7B7_VlqybwcdaBfmwDFDOTUzcDER3A0pC58ZJE8TsTTEFqUAyik_rgRqT03xIfDVZbyRMgZIucVmNN_9UeguqihprmvdHFj-Uob_bpcQC2FtsobiYJj8-P1y6xdLcJMrp2ZJYSHqMOcu3dYHY3Cm6xLJhf4Vm1FdRUxWAELjDmHeuC0uga4OVJiHehTWNYr5etpeiTXFXoHXClXOfdqObz2KuJfWLholyrCmDmjbNxKtNzXJxrKul9iyspdeZDeRWS-nq_OZygGoM2I3ZtKBd7WZ5H-qEkUJeb6sqfIXI2LBSQwv8da-DoChS8Z4M0TiqmMXZlqHTNuJ5QPGdA80dae1KA_PNrjglAS8PL9YQEyzw65cLj_N14esTE-piJB83NUKPO1_1K7orzig5Mzm-H2UjnwgopNEpGkZNOhBqn-a8mZNRN9ahMlalHIv1-3aFVdZAmxL6nVrTEmVEbyexBWuBm5JNfiDhBNRQoI10EtPM0C-f4dipJSlGrg3VcXSca1FAAfFOpSe2OMK57V1oDt_mYDFA664Or-TrK8AWB9Nre60WS9SLz_IJLIQg5YhWcZl-aleB-lTKaHqMgWriloW5erW_Bd9ymSlQNNI4Ud42BakTogWOugLz0sScuYDupvo9uufDVU37_Ca0gr66My9-JPDMve2l9jBgky6EZe7fx1bqtP6W6Q1-LZbwpVLSTcG7ZKE7N7813EFBjpTfaRqBtIh5WTvD9UfjNVJUWtUQ2Lr_3PfQ6c-bcV2qN8qEOGrUsQgOEPwGmiGakzrodbOM40aw2CUE6fxzzFY41YOeUgsrh-UPfw6XPt2x_O9e8uAwZJHBZ_4DlRPIMNg3n2Pi9-5OD6NVCQkVbTAzxr721g_RFUYNyU9iRWfXq3KA9GpRZj4TDjTiCRIzhuA"
+  },
+  "xan": {
+    "name": "Xan",
+    "accent": "#bd859c",
+    "nonce": "_JofbRSl-1NCk3II",
+    "ciphertext": "Gx0zpg-sMmcge-UknYVnKQKmMOqT-i5LsFKj-_GxCUHTgMIcHHD3mmlbzufvOfAUQ0S8RRfuOIMwQN_kk-AG16YnSxJrDrWRZ28f0G4QCVdmVTgl8YCbBW30gkH1W5A7NXIk9_SU8aHr1d4AEp3GVHWPeDCBZETJJDmSVXGBnixFh339q9s2nI8tRHXAqWJT-9NGdnvf5IokeU8HkH6qLgDxY-_FtqRyAiFwKwvXh-tug9ryR0RWtNWJIMCeeqYwPVgj0txOsq2dAHk4AdjmIKYWM2ZCeT6zYEb7dXChVgFClzPz11yZVBYktv83tZeASdB5c_5dI8MIfN2IIJ7MVp-p1yXRfNQZ-8SVdZFvnGslBGDurFwmNnHVhV_IgDwfKZ8GdNUNcKdP7LpApPIkANXvIK1RNYamqldWbgc7dwzD2z5WiLKTvAMjAQJbYcIqVW3x6rKN3Do47sa9XzPiGieDT-Hhm_8UyF-0o1nIRgm_BgKdljNRZg3SqQMr_V5yhUjCZqCzq4db-NyAOzcLhI3nXYt2ZeVtGgAugAWGggXi96U41mOgcOmNfuGTcTCqFZHt-skNZ0taNK-gGOL5-aauUtZuFgStxNz9UtsTprnLc6XYicR2ORWkWpjICni3lhHD4KUnKGqP-R4ho4kiJQ1IUucyZT9RI-0huhvzn_N8ETuVvYAgY61lhpEHRibeBuiBpkG5halYGfE5on1Qr628aq1U08B7u6vpw8rKpI3iy9d_ktdaITtbhXUV1L_qd3fwF9bQ7elpK2RUyZ_jNFXheAZtrool1tL5aIXvTAcpeFvYPOSUnUirOvi77KIRCrofof4Kn8_bpW7_m5KoVmBYLIBI-LFrd6POF1dn25fnaUROU6ZDgicg9XLGMxoBXYInrAMxxri72y4P7ir-cjxZxDIS0E0NrWdAORPHf8F3XgVyJ-gJku6TNdOcoCeStodJ1h9PnOAm5gybHUltK2tz-q_yLexgFQRDVwrfyxQqSZpBV4uu2jrhSqaY5aWvZmatZFL2EUERQ_yKLSJySuviqcoKcEq4pvZ9oWttcxTsEbfA3z5AeZ6HogL1ezSVHIvin-8X0rwUCLHAKFzyuFYz_LU18SO14uVuhy-eSZmI-w2c6GiE7Cc84BBoDv_LJgqj4tHS_CcPp_zaf_9Uq111_MKFwxIP3e-m4SEtmJFmpl7x_YTbrUsztzC_gcUePlAy-BG5tw8xC9LmIWKD1HRnF_UCBcaf_5ZfU0oz9ynwOd77L9VJpgLJkfHkiaIIIj7FKC7xYxdowpewrV9KQlES4s0MesKeAXuu7ClgUx_rZtlTo4irKzdb-6Q-gdPgoY30ysV3azRl-ub5VBNP4UAVhsd8HgNAK_7W02FTJ0zRy4wf2_hNI1k89eQOQzwnsB--UOcdXO_Vny3NsEc43YmzATMGdww9wscBmdzPxyHQcbZEo8R0xur4LktcrHoj4A"
+  },
+  "bully": {
+    "name": "Bully",
+    "accent": "#6d9cae",
+    "nonce": "Q3AfKH-0XVoSlLse",
+    "ciphertext": "UvgQJOuNgD8__b5YQicPzAz8n7wmgfaQdAvsXqAFYRh6ubqOWjhv8zYyL7HsCrm7KtPU0BC_d_xTPFxxRoY3i9rIG9_zOKkOUrwIkszY1R5BB4ixwxYLLAXHkSXoco2WIZPsMahuChbcfgEQw57i4B5XUNyZFLVJ4IPu8KJg677Juc19ng6eGRgISxtOuhsCDz49A4mR9TYznCsDO9MfyA7bPdwR9DWK318ppx7b9_O8qLGnf-f3-qq1FKaPCjx9BP8n8u6ubsFesucVcHVk6GAeH0kqHsPQ4vHXCV0uwYnudG-W-aTkN3bVDhOU-MOawjjALeycNpnRCvY2vWPu6StTVv5BfGQtMzE_erCI5vgoLz4-syDgfIbyYPpNOAXzkJkkPXG1-7QC1yd1zSKJR6qdJCp4q6_RAMJQwUBEl3A4DXvilx2i9lFhULScNvNv6VikSCoQ8rU_2tE72fQsSDQN3lUd4Fgh6mLMOT0vxKKDbwl5FEE8aRsaxCeQjdAv0bbUyunYFLjZ4peLQRq0UEv0GMUpJVe3uhpufr2xpgnXn-P0XPHZ84KWqSZzE_x-3uPpI8AhaaZK5ia6-sP1r1p2-joPmPzRwqkSVeSrV4NPNgYVA_QOTvw3cysq8lkV2ZR8NKs2uzZ7wwiTXlYaQ604IqJwKkggmoNQ3PRmc1o4JUyHeHuFRfikyf4SvUb7_lDpQQY91-54_VfKxI3hrfigbq_SxAylg6wgrBQfd5_CyR-gBcX9_IJKL3N17DL9wmEdiYgX9kzEtAoF2drFIIlS9Pd_SqWU27bGqyowj2qsgSSJylrHrfyK7FFCFE6T_vxrWa7S_rG91LIkwx4mtPxkx-ChJjWRGN7c-bwtEE-l5VFrG99XXlWH1EZqfzDanvXw_Y7mV9yPq4twAGAEKNQhoHMjTSgcP7G4_3Kka240IFMKACmKG0N6wIw-noF5RD4WIZ33dO1uVTdv1LiiOT09-fsxCYfKoufkniyBuuFh8B8dkcwuAKdV8AGzkfo6h2ng61CC6HCkTsmayAkfBFqsCbpb-tax1VPw45GasxpD-UPJ2Btmuqo0kuTpnhQdleDyCXKKh-rndircULe-7Igb4Ofu8PoJp8RFu2SXcQoOCMqP4eBKRHGZ1zTtVddueNxDJ7E0tfGjNtD4JCDhmN5oKDlxhNva4m7eVDFvKGx-hoFVgi4vd6T6N6HaA6eqZD9ItPVKC5pFtzw_UClJQ0SuyYKT3r-ntK5R3G8unOC0SFoyLLxS-vRYa4fqjxEjLnh8HBDs_FWLdxdeC6p2AXMT0caq-MB2cxNVVKQtASWZ-aev2Y0qV0f6H7Q-xpAEiJo4SXYAdGJNrt7qV_9u"
+  }
 };
 const key = (new URLSearchParams(location.search).get("to") || "").toLowerCase();
-const recipient = Object.hasOwn(RECIPIENTS,key) ? RECIPIENTS[key] : {name:"Friend",accent:"#a7814e",letter:"[Your personal letter will go here.]"}; 
+const recipient = Object.hasOwn(RECIPIENTS,key) ? RECIPIENTS[key] : {name:"Friend",accent:"#a7814e"};
 const $ = id => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.style.setProperty("--accent",recipient.accent);
 $("dedication").textContent = "For "+recipient.name+", from Lily";
 $("envelopeName").textContent = "To "+recipient.name;
-$("letterGreeting").textContent = "Dear "+recipient.name+",";
-$("letterText").textContent = recipient.letter;
+function decode64url(s){
+  return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
+}
+async function unlockLetter(){
+  try{
+    const secret=location.hash.slice(1);
+    if(!recipient.ciphertext || !secret) throw new Error("Missing personal link");
+    const raw=decode64url(secret);
+    if(raw.length!==32) throw new Error("Invalid key");
+    const secretKey=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
+    const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:decode64url(recipient.nonce),additionalData:new TextEncoder().encode(key)},secretKey,decode64url(recipient.ciphertext));
+    const letter=new TextDecoder().decode(bytes);
+    const breakAt=letter.indexOf("\n\n");
+    $("letterGreeting").textContent=letter.slice(0,breakAt);
+    $("letterText").textContent=letter.slice(breakAt+2);
+    $("letterSignature").hidden=false;
+  }catch{
+    $("letterGreeting").textContent="A private letter";
+    $("letterText").textContent="Please open the complete personal link Lily sent you to read your letter.";
+    $("letterSignature").hidden=true;
+  }
+}
+unlockLetter();
 // Upload your finished illustrations next to index.html using these filenames.
 for (const [id, file] of [["1", "day-1.png"], ["99", "day-99.png"]]) {
   const img = $("art"+id);
