@@ -57,11 +57,10 @@ h1{font-size:clamp(40px,8vw,76px);line-height:.99;letter-spacing:-2px;text-shado
 .reveal-inner{max-width:1240px;margin:auto;text-align:center}
 .reveal-inner h2{font-size:clamp(36px,6vw,60px);line-height:1.1}
 .reveal-inner .subtitle{margin-top:12px;color:#c4cbb8}
-.artworks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:38px auto 42px}
+.artworks{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;margin:38px auto 42px}
 .photo{background:#e9dcc3;padding:10px 10px 12px;border:1px solid #eee8d2;border-radius:3px;box-shadow:0 12px 44px #0006;text-align:left;transform:rotate(-.65deg);transition:transform .2s}
-.photo:nth-child(2){transform:rotate(.65deg)}
 .photo:hover{transform:rotate(0)}
-.art-placeholder{aspect-ratio:3/2;display:grid;place-items:center;border:1px dashed #a28c70;background:#e1d1b6;color:#7b684f;font:italic 20px Georgia,serif;text-align:center;padding:18px}.photo img{width:100%;display:block;aspect-ratio:3/2;object-fit:contain;background:#282e29}
+.art-placeholder{aspect-ratio:3/2;display:grid;place-items:center;border:1px dashed #a28c70;background:#e1d1b6;color:#7b684f;font:italic 20px Georgia,serif;text-align:center;padding:18px}.photo img{width:100%;height:auto;display:block;object-fit:contain;background:#282e29}
 .photo-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 3px 0;color:#493e31}
 .photo-footer strong{font:normal 22px Georgia,serif}
 .photo-footer a{font-size:12px;color:#604b34;text-decoration:none;border-bottom:1px solid #947b5d;padding-bottom:2px}
@@ -108,11 +107,10 @@ h1{font-size:clamp(40px,8vw,76px);line-height:.99;letter-spacing:-2px;text-shado
 </section>
 <section id="reveal" hidden>
 <div class="reveal-inner">
-  <h2>From day one to day ninety-nine.</h2>
+  <h2>A memory worth keeping.</h2>
   <p class="subtitle">Joel, Xan, Lily &amp; Bully</p>
   <div class="artworks">
-    <article class="photo"><div class="art-placeholder" id="placeholder1">Day 1 artwork coming soon</div><img alt="Day 1 artwork by Lily" id="art1" hidden><div class="photo-footer"><strong>Day 1</strong><a id="download1" download="day-1.png" href="#" hidden>Save artwork</a></div></article>
-    <article class="photo"><div class="art-placeholder" id="placeholder99">Day 99 artwork coming soon</div><img alt="Day 99 artwork by Lily" id="art99" hidden><div class="photo-footer"><strong>Day 99</strong><a id="download99" download="day-99.png" href="#" hidden>Save artwork</a></div></article>
+    <article class="photo"><div class="art-placeholder" id="placeholder1">Artwork coming soon</div><img alt="Artwork of Joel, Xan, Lily and Bully" id="art1" hidden><div class="photo-footer"><strong>99 Nights Together</strong><a id="download1" download="artwork.png" href="#" hidden>Save artwork</a></div></article>
   </div>
   <div class="letter-area">
     <h3>A letter just for you.</h3>
@@ -178,7 +176,7 @@ async function unlockLetter(){
 }
 unlockLetter();
 // Upload your finished illustrations next to index.html using these filenames.
-for (const [id, file] of [["1", "day-1.png"], ["99", "day-99.png"]]) {
+for (const [id, file] of [["1", "artwork.png"]]) {
   const img = $("art"+id);
   img.addEventListener("load", () => {
     img.hidden=false;
