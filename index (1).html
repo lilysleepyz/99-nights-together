@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16231f">
+<title>99 Nights Together</title>
+<style>
+:root{color-scheme:dark;--ink:#f4e7cd;--muted:#a9b6a7;--amber:#edbd7d;--night:#101b1d;--accent:#edbd7d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:var(--night);color:var(--ink);overflow-x:hidden}
+button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #fff2b2;outline-offset:5px}button:disabled{cursor:default}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+#camp{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:45px 20px 30px;background:radial-gradient(ellipse at 50% 68%,#293b33 0%,#1a2b2e 37%,#101820 76%);transition:transform 1s ease,opacity 1s ease}
+.landscape{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.moon{position:absolute;left:78%;top:12%;height:70px;width:70px;border-radius:50%;background:#f1e4c5;box-shadow:0 0 40px #e5ddad33;opacity:.7}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#d9dfc4;opacity:.65;animation:twinkle 4s ease-in-out infinite alternate}
+.tree{position:absolute;bottom:18%;width:var(--w);height:var(--h);left:var(--x);background:var(--c);clip-path:polygon(50% 0,73% 30%,63% 30%,86% 53%,72% 53%,99% 79%,58% 79%,58% 100%,42% 100%,42% 79%,1% 79%,28% 53%,14% 53%,37% 30%,27% 30%);transform:translateX(-50%);opacity:var(--o)}
+.ground{position:absolute;bottom:-17%;left:-10%;width:120%;height:43%;border-radius:50% 50% 0 0;background:linear-gradient(#20372e,#14241f)}
+.grass{position:absolute;width:28px;height:17px;background:#63715555;clip-path:polygon(0% 100%,10% 55%,35% 87%,41% 5%,54% 75%,84% 30%,69% 100%);transform:rotate(var(--r));bottom:var(--y);left:var(--x)}
+.intro{width:min(100%,580px);text-align:center;position:relative}
+.intro .eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#b4bcaa;margin-bottom:12px}
+h1{font-size:clamp(40px,8vw,76px);line-height:.99;letter-spacing:-2px;text-shadow:0 4px 30px #0008}
+.intro .sub{font-size:15px;color:#c3c9b7;line-height:1.5;margin-top:18px}
+.fire-scene{height:300px;width:min(100%,390px);position:relative;margin:6px auto -4px;--fuel:0;display:grid;place-items:center}
+.fire-target{position:absolute;inset:0;border:0;background:none;border-radius:40%;color:inherit;display:block}
+.fire-target:focus-visible{outline-offset:-20px}
+.fire-glow{position:absolute;width:calc(145px + var(--fuel)*1.7px);height:calc(105px + var(--fuel)*.8px);left:50%;bottom:24px;transform:translateX(-50%);border-radius:50%;background:#e9a557;filter:blur(56px);opacity:calc(.12 + var(--fuel)*.0035);transition:all .45s ease}
+.fire-base{position:absolute;left:50%;bottom:29px;width:230px;height:59px;transform:translateX(-50%);border-radius:50%;background:#101c18;box-shadow:0 16px 30px #0005}
+.stone{position:absolute;bottom:var(--y);left:50%;width:var(--w);height:22px;transform:translateX(var(--x)) rotate(var(--r));border:2px solid #5e655a;background:linear-gradient(145deg,#b1ab94,#666b5e);border-radius:38% 48% 38% 46%;box-shadow:0 4px #141e1a}
+.firewood{position:absolute;left:50%;bottom:53px;width:130px;height:25px;background:repeating-linear-gradient(0deg,#634221 0 5px,#795635 6px 10px);border:2px solid #352a20;border-radius:8px;transform:translateX(-50%) rotate(16deg);box-shadow:0 4px 0 #222821}
+.firewood:nth-of-type(2){transform:translateX(-50%) rotate(-17deg)}
+.firewood:after{content:"";position:absolute;right:-4px;top:0;width:24px;height:22px;background:radial-gradient(ellipse,#775033 0 15%,#bd9864 17% 36%,#8f693e 38% 55%,#c8a36f 57%);border-radius:45%;border:1px solid #4b3627}
+.flames{position:absolute;left:50%;bottom:70px;width:150px;height:170px;transform-origin:50% 100%;transform:translateX(-50%) scale(calc(.32 + var(--fuel)*.008));transition:transform .5s ease;filter:drop-shadow(0 0 15px #f6a74777)}
+.flame{position:absolute;bottom:0;left:20%;width:60%;height:86%;border-radius:62% 10% 64% 50%;transform:rotate(45deg);background:linear-gradient(145deg,#ffb951 14%,#e36737 76%);animation:flicker 1.1s ease-in-out infinite alternate}
+.flame:nth-child(2){left:6%;width:58%;height:60%;transform:rotate(31deg);animation-duration:.79s;background:#e6813f}
+.flame:nth-child(3){left:45%;width:50%;height:65%;transform:rotate(52deg);animation-duration:1.25s;background:#dc6a32}
+.flame.core{left:36%;width:37%;height:53%;background:linear-gradient(#fff5b5,#ffc36e);animation-duration:.68s}
+@keyframes flicker{0%{scale:.9 1.02;translate:-2px 1px}100%{scale:1.06 .93;translate:2px -2px}}
+@keyframes twinkle{to{opacity:.18}}
+.ember{position:absolute;bottom:92px;left:calc(50% + var(--x));width:4px;height:4px;border-radius:50%;background:#ffcc8b;box-shadow:0 0 9px #ffb14b;animation:rise 2.4s infinite;animation-delay:var(--d);opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),-135px)}}
+.fuel-panel{width:min(100%,400px);margin:auto;padding:0 10px}
+.fuel-heading{display:flex;justify-content:space-between;font-size:13px;color:#e9d6b9;margin-bottom:9px}
+.meter{height:11px;border:1px solid #c4a87140;border-radius:10px;background:#101916;overflow:hidden}
+.meter-fill{width:0;height:100%;background:linear-gradient(90deg,#d18a42,#ffcf8c);border-radius:10px;transition:width .4s ease;box-shadow:0 0 15px #f0ac58}
+.log-pile{display:flex;justify-content:center;gap:10px;align-items:center;margin:18px 0 9px;min-height:57px}
+.log{border:0;background:none;width:48px;height:44px;display:grid;place-items:center;transition:transform .2s,opacity .3s;touch-action:manipulation;padding:0}
+.log:not(:disabled):hover{transform:translateY(-5px) rotate(-7deg)}
+.log:disabled{opacity:.13;transform:scale(.75)}
+.log-shape{height:22px;width:45px;border-radius:5px;background:repeating-linear-gradient(0deg,#775132 0 4px,#a07549 5px 7px);border:1px solid #382c21;position:relative;transform:rotate(-23deg)}
+.log-shape:after{content:"";width:16px;height:20px;position:absolute;right:-3px;top:0;background:radial-gradient(ellipse,#a0764f 0 13%,#d6b17b 15% 37%,#ac8457 39% 55%,#e0bb83 56%);border-radius:45%;border:1px solid #664531}
+.hint{color:#b9c3b4;font-size:13px;min-height:20px}
+#reveal[hidden]{display:none}
+#reveal{min-height:100svh;background:radial-gradient(ellipse at top,#303d30,#172321 52%,#111c1a);padding:65px 24px 85px;animation:appear 1s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal-inner{max-width:1240px;margin:auto;text-align:center}
+.reveal-inner h2{font-size:clamp(36px,6vw,60px);line-height:1.1}
+.reveal-inner .subtitle{margin-top:12px;color:#c4cbb8}
+.artworks{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;margin:38px auto 42px}
+.photo{background:#e9dcc3;padding:10px 10px 12px;border:1px solid #eee8d2;border-radius:3px;box-shadow:0 12px 44px #0006;text-align:left;transform:rotate(-.65deg);transition:transform .2s}
+.photo:hover{transform:rotate(0)}
+.art-placeholder{aspect-ratio:3/2;display:grid;place-items:center;border:1px dashed #a28c70;background:#e1d1b6;color:#7b684f;font:italic 20px Georgia,serif;text-align:center;padding:18px}.photo img{width:100%;height:auto;display:block;object-fit:contain;background:#282e29}
+.photo-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 3px 0;color:#493e31}
+.photo-footer strong{font:normal 22px Georgia,serif}
+.photo-footer a{font-size:12px;color:#604b34;text-decoration:none;border-bottom:1px solid #947b5d;padding-bottom:2px}
+.letter-area{margin:65px auto 0;max-width:580px}
+.letter-area h3{font-size:30px;margin-bottom:22px}
+.envelope{width:min(330px,94%);height:213px;position:relative;display:block;margin:auto;border:0;border-radius:6px;background:#d9bd8f;box-shadow:0 14px 35px #0005;overflow:hidden;color:#6d5039;transition:transform .25s}
+.envelope:hover{transform:translateY(-5px)}
+.envelope:before{content:"";position:absolute;inset:0;background:#e9d6ae;clip-path:polygon(0 100%,50% 42%,100% 100%);border-bottom:1px solid #b7a078}
+.envelope:after{content:"";position:absolute;inset:0;background:#f0dfbd;clip-path:polygon(0 0,100% 0,50% 63%);filter:drop-shadow(0 2px 1px #8a6c4355)}
+.seal{position:absolute;top:48%;left:50%;transform:translate(-50%,-10%);width:45px;height:45px;display:grid;place-items:center;background:var(--accent);border:2px solid #fff2c62f;box-shadow:0 3px 3px #5b40265f,inset 0 0 0 4px #0001;border-radius:44%;z-index:2;color:#f8ead3;font-size:19px}
+.env-name{position:absolute;bottom:17px;left:0;right:0;text-align:center;z-index:3;font:italic 24px Georgia,serif}
+.letter{background:#f0e3c8;color:#564433;text-align:left;padding:clamp(25px,5vw,55px);border-radius:3px;box-shadow:0 12px 36px #0005;line-height:1.9;font-family:Georgia,serif;font-size:19px;animation:appear .55s ease both}
+.letter h3{font-style:italic;line-height:1.2}
+.letter p{white-space:pre-wrap;overflow-wrap:anywhere}
+.letter .sign{margin-top:26px;font-style:italic}
+.replay{border:0;background:none;color:#aebbaa;cursor:pointer;font-size:13px;margin-top:40px;padding:10px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.artworks{grid-template-columns:1fr;gap:24px}.photo{transform:none!important}#camp{padding-top:33px}.fire-scene{height:265px}.moon{width:46px;height:46px}.intro .eyebrow{font-size:11px}#reveal{padding:45px 16px 55px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="camp">
+  <div class="landscape" aria-hidden="true" id="landscape"><div class="moon"></div><div class="ground"></div></div>
+  <div class="intro">
+    <p class="eyebrow" id="dedication">A little gift from Lily</p>
+    <h1>99 Nights<br>Together</h1>
+    <p class="sub">Keep the fire burning to unlock a memory.</p>
+    <div class="fire-scene" id="fireScene">
+      <button class="fire-target" id="fireTarget" aria-label="Add wood to the campfire">
+        <span class="fire-glow"></span><span class="fire-base"></span>
+        <span class="firewood"></span><span class="firewood" style="transform:translateX(-50%) rotate(-17deg)"></span>
+        <span class="flames"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame core"></span></span>
+        <span id="stones"></span><span id="embers"></span>
+      </button>
+    </div>
+    <div class="fuel-panel">
+      <div class="fuel-heading"><span>Campfire fuel</span><span id="percentage">0%</span></div>
+      <div class="meter" role="progressbar" aria-label="Campfire fuel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="log-pile" id="logs" aria-label="Wood pile"></div>
+      <p class="hint" id="hint" aria-live="polite">Click a log or drag it into the fire.</p>
+    </div>
+  </div>
+</section>
+<section id="reveal" hidden>
+<div class="reveal-inner">
+  <h2>A memory worth keeping.</h2>
+  <p class="subtitle">Joel, Xan, Lily &amp; Bully</p>
+  <div class="artworks">
+    <article class="photo"><div class="art-placeholder" id="placeholder1">Artwork coming soon</div><img alt="Artwork of Joel, Xan, Lily and Bully" id="art1" hidden><div class="photo-footer"><strong>99 Nights Together</strong><a id="download1" download="artwork.png" href="#" hidden>Save artwork</a></div></article>
+  </div>
+  <div class="letter-area">
+    <h3>A letter just for you.</h3>
+    <button class="envelope" id="openLetter" aria-label="Open your letter" aria-expanded="false"><span class="seal">✦</span><span class="env-name" id="envelopeName">To you</span></button>
+    <article class="letter" id="letter" hidden><h3 id="letterGreeting">Dear friend,</h3><p id="letterText"></p><p class="sign" id="letterSignature">With love,<br>Lily</p></article>
+  </div>
+  <button class="replay" id="replay">Return to the campfire</button>
+</div>
+</section>
+</main>
+<script>
+/* The letters are encrypted. Each personal URL carries its own secret key
+   in the fragment (after #), which is not sent to the web server.
+   Never publish the secret links in the repository. */
+const RECIPIENTS = {
+  "joel": {
+    "name": "Joel",
+    "accent": "#98743d",
+    "nonce": "l51ni6r_0CZgR3vz",
+    "ciphertext": "BoJdb0FgNe5C7Lhjnv7B7_VlqybwcdaBfmwDFDOTUzcDER3A0pC58ZJE8TsTTEFqUAyik_rgRqT03xIfDVZbyRMgZIucVmNN_9UeguqihprmvdHFj-Uob_bpcQC2FtsobiYJj8-P1y6xdLcJMrp2ZJYSHqMOcu3dYHY3Cm6xLJhf4Vm1FdRUxWAELjDmHeuC0uga4OVJiHehTWNYr5etpeiTXFXoHXClXOfdqObz2KuJfWLholyrCmDmjbNxKtNzXJxrKul9iyspdeZDeRWS-nq_OZygGoM2I3ZtKBd7WZ5H-qEkUJeb6sqfIXI2LBSQwv8da-DoChS8Z4M0TiqmMXZlqHTNuJ5QPGdA80dae1KA_PNrjglAS8PL9YQEyzw65cLj_N14esTE-piJB83NUKPO1_1K7orzig5Mzm-H2UjnwgopNEpGkZNOhBqn-a8mZNRN9ahMlalHIv1-3aFVdZAmxL6nVrTEmVEbyexBWuBm5JNfiDhBNRQoI10EtPM0C-f4dipJSlGrg3VcXSca1FAAfFOpSe2OMK57V1oDt_mYDFA664Or-TrK8AWB9Nre60WS9SLz_IJLIQg5YhWcZl-aleB-lTKaHqMgWriloW5erW_Bd9ymSlQNNI4Ud42BakTogWOugLz0sScuYDupvo9uufDVU37_Ca0gr66My9-JPDMve2l9jBgky6EZe7fx1bqtP6W6Q1-LZbwpVLSTcG7ZKE7N7813EFBjpTfaRqBtIh5WTvD9UfjNVJUWtUQ2Lr_3PfQ6c-bcV2qN8qEOGrUsQgOEPwGmiGakzrodbOM40aw2CUE6fxzzFY41YOeUgsrh-UPfw6XPt2x_O9e8uAwZJHBZ_4DlRPIMNg3n2Pi9-5OD6NVCQkVbTAzxr721g_RFUYNyU9iRWfXq3KA9GpRZj4TDjTiCRIzhuA"
+  },
+  "xan": {
+    "name": "Xan",
+    "accent": "#bd859c",
+    "nonce": "_JofbRSl-1NCk3II",
+    "ciphertext": "Gx0zpg-sMmcge-UknYVnKQKmMOqT-i5LsFKj-_GxCUHTgMIcHHD3mmlbzufvOfAUQ0S8RRfuOIMwQN_kk-AG16YnSxJrDrWRZ28f0G4QCVdmVTgl8YCbBW30gkH1W5A7NXIk9_SU8aHr1d4AEp3GVHWPeDCBZETJJDmSVXGBnixFh339q9s2nI8tRHXAqWJT-9NGdnvf5IokeU8HkH6qLgDxY-_FtqRyAiFwKwvXh-tug9ryR0RWtNWJIMCeeqYwPVgj0txOsq2dAHk4AdjmIKYWM2ZCeT6zYEb7dXChVgFClzPz11yZVBYktv83tZeASdB5c_5dI8MIfN2IIJ7MVp-p1yXRfNQZ-8SVdZFvnGslBGDurFwmNnHVhV_IgDwfKZ8GdNUNcKdP7LpApPIkANXvIK1RNYamqldWbgc7dwzD2z5WiLKTvAMjAQJbYcIqVW3x6rKN3Do47sa9XzPiGieDT-Hhm_8UyF-0o1nIRgm_BgKdljNRZg3SqQMr_V5yhUjCZqCzq4db-NyAOzcLhI3nXYt2ZeVtGgAugAWGggXi96U41mOgcOmNfuGTcTCqFZHt-skNZ0taNK-gGOL5-aauUtZuFgStxNz9UtsTprnLc6XYicR2ORWkWpjICni3lhHD4KUnKGqP-R4ho4kiJQ1IUucyZT9RI-0huhvzn_N8ETuVvYAgY61lhpEHRibeBuiBpkG5halYGfE5on1Qr628aq1U08B7u6vpw8rKpI3iy9d_ktdaITtbhXUV1L_qd3fwF9bQ7elpK2RUyZ_jNFXheAZtrool1tL5aIXvTAcpeFvYPOSUnUirOvi77KIRCrofof4Kn8_bpW7_m5KoVmBYLIBI-LFrd6POF1dn25fnaUROU6ZDgicg9XLGMxoBXYInrAMxxri72y4P7ir-cjxZxDIS0E0NrWdAORPHf8F3XgVyJ-gJku6TNdOcoCeStodJ1h9PnOAm5gybHUltK2tz-q_yLexgFQRDVwrfyxQqSZpBV4uu2jrhSqaY5aWvZmatZFL2EUERQ_yKLSJySuviqcoKcEq4pvZ9oWttcxTsEbfA3z5AeZ6HogL1ezSVHIvin-8X0rwUCLHAKFzyuFYz_LU18SO14uVuhy-eSZmI-w2c6GiE7Cc84BBoDv_LJgqj4tHS_CcPp_zaf_9Uq111_MKFwxIP3e-m4SEtmJFmpl7x_YTbrUsztzC_gcUePlAy-BG5tw8xC9LmIWKD1HRnF_UCBcaf_5ZfU0oz9ynwOd77L9VJpgLJkfHkiaIIIj7FKC7xYxdowpewrV9KQlES4s0MesKeAXuu7ClgUx_rZtlTo4irKzdb-6Q-gdPgoY30ysV3azRl-ub5VBNP4UAVhsd8HgNAK_7W02FTJ0zRy4wf2_hNI1k89eQOQzwnsB--UOcdXO_Vny3NsEc43YmzATMGdww9wscBmdzPxyHQcbZEo8R0xur4LktcrHoj4A"
+  },
+  "bully": {
+    "name": "Bully",
+    "accent": "#6d9cae",
+    "nonce": "Q3AfKH-0XVoSlLse",
+    "ciphertext": "UvgQJOuNgD8__b5YQicPzAz8n7wmgfaQdAvsXqAFYRh6ubqOWjhv8zYyL7HsCrm7KtPU0BC_d_xTPFxxRoY3i9rIG9_zOKkOUrwIkszY1R5BB4ixwxYLLAXHkSXoco2WIZPsMahuChbcfgEQw57i4B5XUNyZFLVJ4IPu8KJg677Juc19ng6eGRgISxtOuhsCDz49A4mR9TYznCsDO9MfyA7bPdwR9DWK318ppx7b9_O8qLGnf-f3-qq1FKaPCjx9BP8n8u6ubsFesucVcHVk6GAeH0kqHsPQ4vHXCV0uwYnudG-W-aTkN3bVDhOU-MOawjjALeycNpnRCvY2vWPu6StTVv5BfGQtMzE_erCI5vgoLz4-syDgfIbyYPpNOAXzkJkkPXG1-7QC1yd1zSKJR6qdJCp4q6_RAMJQwUBEl3A4DXvilx2i9lFhULScNvNv6VikSCoQ8rU_2tE72fQsSDQN3lUd4Fgh6mLMOT0vxKKDbwl5FEE8aRsaxCeQjdAv0bbUyunYFLjZ4peLQRq0UEv0GMUpJVe3uhpufr2xpgnXn-P0XPHZ84KWqSZzE_x-3uPpI8AhaaZK5ia6-sP1r1p2-joPmPzRwqkSVeSrV4NPNgYVA_QOTvw3cysq8lkV2ZR8NKs2uzZ7wwiTXlYaQ604IqJwKkggmoNQ3PRmc1o4JUyHeHuFRfikyf4SvUb7_lDpQQY91-54_VfKxI3hrfigbq_SxAylg6wgrBQfd5_CyR-gBcX9_IJKL3N17DL9wmEdiYgX9kzEtAoF2drFIIlS9Pd_SqWU27bGqyowj2qsgSSJylrHrfyK7FFCFE6T_vxrWa7S_rG91LIkwx4mtPxkx-ChJjWRGN7c-bwtEE-l5VFrG99XXlWH1EZqfzDanvXw_Y7mV9yPq4twAGAEKNQhoHMjTSgcP7G4_3Kka240IFMKACmKG0N6wIw-noF5RD4WIZ33dO1uVTdv1LiiOT09-fsxCYfKoufkniyBuuFh8B8dkcwuAKdV8AGzkfo6h2ng61CC6HCkTsmayAkfBFqsCbpb-tax1VPw45GasxpD-UPJ2Btmuqo0kuTpnhQdleDyCXKKh-rndircULe-7Igb4Ofu8PoJp8RFu2SXcQoOCMqP4eBKRHGZ1zTtVddueNxDJ7E0tfGjNtD4JCDhmN5oKDlxhNva4m7eVDFvKGx-hoFVgi4vd6T6N6HaA6eqZD9ItPVKC5pFtzw_UClJQ0SuyYKT3r-ntK5R3G8unOC0SFoyLLxS-vRYa4fqjxEjLnh8HBDs_FWLdxdeC6p2AXMT0caq-MB2cxNVVKQtASWZ-aev2Y0qV0f6H7Q-xpAEiJo4SXYAdGJNrt7qV_9u"
+  }
+};
+const key = (new URLSearchParams(location.search).get("to") || "").toLowerCase();
+const recipient = Object.hasOwn(RECIPIENTS,key) ? RECIPIENTS[key] : {name:"Friend",accent:"#a7814e"};
+const $ = id => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--accent",recipient.accent);
+$("dedication").textContent = "For "+recipient.name+", from Lily";
+$("envelopeName").textContent = "To "+recipient.name;
+function decode64url(s){
+  return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
+}
+async function unlockLetter(){
+  try{
+    const secret=location.hash.slice(1);
+    if(!recipient.ciphertext || !secret) throw new Error("Missing personal link");
+    const raw=decode64url(secret);
+    if(raw.length!==32) throw new Error("Invalid key");
+    const secretKey=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
+    const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:decode64url(recipient.nonce),additionalData:new TextEncoder().encode(key)},secretKey,decode64url(recipient.ciphertext));
+    const letter=new TextDecoder().decode(bytes);
+    const breakAt=letter.indexOf("\n\n");
+    $("letterGreeting").textContent=letter.slice(0,breakAt);
+    $("letterText").textContent=letter.slice(breakAt+2);
+    $("letterSignature").hidden=false;
+  }catch{
+    $("letterGreeting").textContent="A private letter";
+    $("letterText").textContent="Please open the complete personal link Lily sent you to read your letter.";
+    $("letterSignature").hidden=true;
+  }
+}
+unlockLetter();
+// Upload your finished illustrations next to index.html using these filenames.
+for (const [id, file] of [["1", "artwork.png"]]) {
+  const img = $("art"+id);
+  img.addEventListener("load", () => {
+    img.hidden=false;
+    $("placeholder"+id).hidden=true;
+    $("download"+id).href=file;
+    $("download"+id).hidden=false;
+  });
+  img.src=file;
+}
+document.title = "99 Nights Together | For "+recipient.name;
+function seeded(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const landscape=$("landscape"), ground=landscape.querySelector(".ground");
+for(let i=0;i<38;i++){const s=document.createElement("span");s.className="star";s.style.cssText="left:"+(seeded(i)*100)+"%;top:"+(seeded(i+75)*54)+"%;animation-delay:"+(-seeded(i+44)*5)+"s";landscape.insertBefore(s,ground)}
+for(let layer=0;layer<2;layer++) for(let i=0;i<14;i++){const t=document.createElement("span");t.className="tree";const w=layer?110+seeded(i+16)*130:75+seeded(i+90)*110; t.style.cssText="--w:"+w+"px;--h:"+(w*2.1)+"px;--x:"+((i/13)*100+(seeded(i+17)-.5)*8)+"%;--c:"+(layer?"#142821":"#29413a")+";--o:"+(layer?.91:.6)+";bottom:"+(layer?10:21)+"%";landscape.insertBefore(t,ground)}
+for(let i=0;i<28;i++){const g=document.createElement("span");g.className="grass";g.style.cssText="--x:"+(seeded(i+229)*100)+"%;--y:"+(seeded(i+43)*20)+"%;--r:"+((seeded(i+35)-.5)*30)+"deg";landscape.append(g)}
+for(let i=0;i<10;i++){const s=document.createElement("span");const a=i/10*Math.PI*2;s.className="stone";s.style.cssText="--x:"+(Math.cos(a)*97-16)+"px;--y:"+(47+Math.sin(a)*23)+"px;--w:"+(26+seeded(i+96)*10)+"px;--r:"+((i%3-1)*13)+"deg";$("stones").append(s)}
+for(let i=0;i<12;i++){const e=document.createElement("span");e.className="ember";e.style.cssText="--x:"+((seeded(i+28)-.5)*80)+"px;--dx:"+((seeded(i+71)-.5)*90)+"px;--d:"+(-seeded(i+18)*2.4)+"s";$("embers").append(e)}
+let fuel=0,transitioning=false,revealTimer;
+const logs=[];
+function addWood(index){
+  if (transitioning || fuel>=100) return;
+  const log=typeof index==="number"?logs[index]:logs.find(x=>!x.disabled);
+  if (!log || log.disabled) return;
+  log.disabled=true;log.draggable=false;fuel+=20;
+  $("fireScene").style.setProperty("--fuel",fuel);
+  $("percentage").textContent=fuel+"%";
+  $("meterFill").style.width=fuel+"%";
+  document.querySelector(".meter").setAttribute("aria-valuenow",fuel);
+  if(fuel===100){
+    transitioning=true;
+    $("hint").textContent="The fire is lit!";
+    $("fireTarget").disabled=true;
+    revealTimer=setTimeout(()=>{
+      $("reveal").hidden=false;
+      $("reveal").scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
+      setTimeout(()=>{$("camp").hidden=true;window.scrollTo(0,0);},reduced?0:900);
+    },reduced?0:600);
+  } else {$("hint").textContent=["","The fire is warming up…","Keep going…","Almost there…","One more log!"][fuel/20]}
+}
+for(let i=0;i<5;i++){const b=document.createElement("button");b.className="log";b.type="button";b.draggable=true;b.setAttribute("aria-label","Add log "+(i+1));b.innerHTML='<span class="log-shape" aria-hidden="true"></span>';b.addEventListener("click",()=>addWood(i));b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(i));e.dataTransfer.effectAllowed="move"});$("logs").append(b);logs.push(b)}
+$("fireTarget").addEventListener("click",()=>addWood());
+$("fireTarget").addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="move"});
+$("fireTarget").addEventListener("drop",e=>{e.preventDefault();const n=e.dataTransfer.getData("text/plain");if(/^[0-4]$/.test(n))addWood(Number(n))});
+$("openLetter").addEventListener("click",()=>{$("openLetter").setAttribute("aria-expanded","true");$("openLetter").hidden=true;$("letter").hidden=false;$("letter").scrollIntoView({behavior:reduced?"instant":"smooth",block:"center"})});
+$("replay").addEventListener("click",()=>{clearTimeout(revealTimer);fuel=0;transitioning=false;logs.forEach(b=>{b.disabled=false;b.draggable=true});$("fireTarget").disabled=false;$("fireScene").style.setProperty("--fuel",0);$("meterFill").style.width="0";$("percentage").textContent="0%";document.querySelector(".meter").setAttribute("aria-valuenow","0");$("hint").textContent="Click a log or drag it into the fire.";$("letter").hidden=true;$("openLetter").hidden=false;$("openLetter").setAttribute("aria-expanded","false");$("camp").hidden=false;$("reveal").hidden=true;window.scrollTo(0,0)});
+</script>
+</body>
+</html>
